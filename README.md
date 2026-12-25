@@ -68,6 +68,7 @@ This project includes additional entities and diagnostics, not available in the 
 - THSensor/TempSensor models that report `recordInterval`: `Record interval`
 - TiltSensor: `Alert interval`, `Delay`, `Open remind delay`
 - WaterMeterController: `Water flowing`, `Leak alarm`, `Daily amount alarm`, `Duration alarm`, `Daily usage count alarm`, `Reminder alarm`, `Valve error`, `Meter reading`, `Daily usage`, `Daily usage count`, `Recent usage`, `Recent usage duration`
+  - `Leak alarm` is a moisture sensor like the LeakSensor's own, so it also shows on Home Assistant's Security page. The other alarms are diagnostic.
 
 Diagnostics entities listed as "bug" are being returned from the Yolink local API in JSON responses, but not actually applicable to the specific models. This integration merely exposes them. The values are bogus, and should be ignored.
 This bug would be best fixed by Yolink in their local API implementation, rather than manually blacklisted in this project.
