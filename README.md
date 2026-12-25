@@ -55,7 +55,7 @@ Additional device types can be added -- contributions welcome.
 
 This project includes additional entities and diagnostics, not available in the Yolink cloud integration :
 
-- All devices: `Firmware`, `Last reported`
+- All devices: `Firmware`, `Last reported`, `Signal strength` (unknown when the hub sends `0`)
 - Battery-powered devices: `Battery`, `Low battery`
 - DoorSensor: `Alert interval`, `Delay`, `Open remind delay`
 - LockV2: `Activity` and `Doorbell` events, `Door` (models with a door sensor), `Auto-lock delay`, `Sound level`, `Door handing`, `Set button`, `Open remind delay`
@@ -67,7 +67,7 @@ This project includes additional entities and diagnostics, not available in the 
 - THSensor 8005 : `Continuous alert interval`, `High humidity`, `High temperature`, `Humidity correction`, `Humidity max threshold`, `Humidity min threshold`, `LCD temperature unit` (bug), `Low humidity`, `Low temperature`, `Temperature correction`, `Temperature max threshold`, `Temperature min threshold`
 - THSensor/TempSensor models that report `recordInterval`: `Record interval`
 - TiltSensor: `Alert interval`, `Delay`, `Open remind delay`
-- WaterMeterController: `Water flowing`, `Leak alarm`, `Daily amount alarm`, `Duration alarm`, `Daily usage count alarm`, `Reminder alarm`, `Valve error`, `Meter reading`, `Daily usage`, `Daily usage count`, `Recent usage`, `Recent usage duration`
+- WaterMeterController: `Water flowing`, `Leak alarm`, `Daily amount alarm`, `Duration alarm`, `Daily usage count alarm`, `Reminder alarm`, `Valve error`, `Meter reading`, `Daily usage`, `Daily usage count`, `Recent usage`, `Recent usage duration`, `Temperature` (YS5018-UC)
 
 Diagnostics entities listed as "bug" are being returned from the Yolink local API in JSON responses, but not actually applicable to the specific models. This integration merely exposes them. The values are bogus, and should be ignored.
 This bug would be best fixed by Yolink in their local API implementation, rather than manually blacklisted in this project.

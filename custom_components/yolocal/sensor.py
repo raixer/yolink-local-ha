@@ -12,6 +12,7 @@ from homeassistant.components.sensor import (
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import (
     PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
     UnitOfEnergy,
     UnitOfPower,
     UnitOfTemperature,
@@ -150,6 +151,7 @@ def build_sensor_entities(
     entities: list[SensorEntity] = [
         YoLocalFirmwareSensor(coordinator, device),
         YoLocalLastReportedSensor(coordinator, device),
+        YoLocalSignalStrengthSensor(coordinator, device),
     ]
     if _device_has_battery(coordinator, device):
         entities.insert(0, YoLocalBatterySensor(coordinator, device))
@@ -232,6 +234,8 @@ def build_sensor_entities(
             )
             if not (bare_daily_usage and key == "times")
         )
+        if is_steps_per_unit_model(device.model):
+            entities.append(YoLocalTemperatureSensor(coordinator, device))
 
     return entities
 
@@ -441,8 +445,32 @@ class YoLocalLastReportedSensor(YoLocalEntity, SensorEntity):
         return self._last_native_value
 
 
+class YoLocalSignalStrengthSensor(YoLocalEntity, SensorEntity):
+    """LoRa signal strength between a YoLink device and the hub."""
+
+    _attr_device_class = SensorDeviceClass.SIGNAL_STRENGTH
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_native_unit_of_measurement = SIGNAL_STRENGTH_DECIBELS_MILLIWATT
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+    _attr_name = "Signal strength"
+
+    def __init__(self, coordinator: YoLocalCoordinator, device) -> None:
+        """Initialize the sensor."""
+        super().__init__(coordinator, device)
+        self._attr_unique_id = f"{device.device_id}_signal_strength"
+
+    @property
+    def native_value(self) -> int | None:
+        """Return the signal in dBm. Some hubs send 0, which means not measured."""
+        lora_info = self.state_value("loraInfo", fallback=True)
+        signal = lora_info.get("signal") if isinstance(lora_info, dict) else None
+        if not isinstance(signal, (int, float)) or isinstance(signal, bool):
+            return None
+        return signal if signal < 0 else None
+
+
 class YoLocalTemperatureSensor(YoLocalEntity, SensorEntity):
-    """Temperature sensor for YoLink THSensor."""
+    """Temperature sensor for YoLink THSensor and the YS5018-UC water meter."""
 
     _attr_device_class = SensorDeviceClass.TEMPERATURE
     _attr_state_class = SensorStateClass.MEASUREMENT
